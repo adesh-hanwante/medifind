@@ -1,24 +1,31 @@
-import logo from './logo.svg';
-import './App.css';
+import AITranslator from './pages/AITranslator';
+import FirstAid from './pages/FirstAid';
+import CostEstimator from './pages/CostEstimator';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import "./App.css";
+
+import Navbar from "./components/Navbar";
+import Home from "./pages/Home";
+import SymptomChecker from "./pages/SymptomChecker";
+import Results from "./pages/Results";
+import Emergency from "./pages/Emergency";
+import DoctorDetail from "./pages/DoctorDetail";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Navbar />
+      <Routes>
+        <Route path="/translator" element={<AITranslator />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/costs" element={<CostEstimator />} />
+        <Route path="/symptoms" element={<SymptomChecker />} />
+        <Route path="/results" element={<Results />} />
+        <Route path="/emergency" element={<Emergency />} />
+        <Route path="/doctor/:id" element={<DoctorDetail />} />
+        <Route path="/firstaid" element={<FirstAid />} />
+      </Routes>
+    </Router>
   );
 }
 
